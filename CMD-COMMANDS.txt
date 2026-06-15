@@ -1,0 +1,43 @@
+﻿ExamCoach Script Pack - команды CMD
+===================================
+
+Папка пакета:
+  C:\Users\User\Desktop\ExamCoach-Script-Pack
+
+Что внутри:
+- ExamCoach\ (все нужные файлы скрипта)
+- check-tz.cmd
+- apply-existing-project.cmd
+- create-project-from-tz.cmd
+
+1) Проверка ТЗ без изменений
+----------------------------
+cd /d "C:\Users\User\Desktop\ExamCoach-Script-Pack"
+check-tz.cmd "C:\path\to\tz.txt"
+
+2) Применить ТЗ к уже готовому проекту
+--------------------------------------
+cd /d "C:\Users\User\Desktop\ExamCoach-Script-Pack"
+apply-existing-project.cmd "C:\path\to\tz.txt" "C:\path\to\ExistingProject"
+
+Пример:
+apply-existing-project.cmd "C:\Users\User\Downloads\Telegram Desktop\Новый текстовый документ (8).txt" "C:\Users\User\Desktop\Test23"
+
+3) Создать новый проект и заполнить по ТЗ
+-----------------------------------------
+cd /d "C:\Users\User\Desktop\ExamCoach-Script-Pack"
+create-project-from-tz.cmd "C:\path\to\tz.txt" "C:\path\to\NewProject"
+
+Пример:
+create-project-from-tz.cmd "C:\Users\User\Downloads\Telegram Desktop\Новый текстовый документ (8).txt" "C:\Users\User\Desktop\Test23_New8"
+
+4) После apply (в любом сценарии)
+---------------------------------
+cd /d "C:\path\to\Project"
+dotnet build
+dotnet run
+
+Логины по умолчанию:
+- admin / admin123
+- manager / manager123
+- client / client123
